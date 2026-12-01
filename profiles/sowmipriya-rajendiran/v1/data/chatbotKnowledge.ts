@@ -37,7 +37,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
   },
   {
     keywords: ["where", "location", "based", "live", "city", "country", "paris", "france"],
-    answer: "Sowmipriya is based in the Paris region, France.",
+    answer:
+      "Sowmipriya is based in the Paris region, France, and is open to on-site, hybrid and remote roles.",
   },
   {
     keywords: [

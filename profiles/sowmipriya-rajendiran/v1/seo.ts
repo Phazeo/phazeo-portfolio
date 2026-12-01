@@ -30,6 +30,8 @@ export const SEO_KEYWORDS = [
   "France",
   "Remote",
   "Hybrid",
+  "On-site",
+  "Office-based",
   "Ingénieur Full-Stack",
   "Ingénieur IA",
   "Ingénieur Machine Learning",

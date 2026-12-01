@@ -60,14 +60,14 @@ export const EDUCATION: Education[] = [
   },
   {
     id: "masters-big-data",
-    period: "2019 – 2021",
+    period: "2019 to 2021",
     degree: "Master's in Big Data and Data Science",
     institution: "CY Cergy Paris University",
     location: "France",
   },
   {
     id: "bachelors-cse",
-    period: "2011 – 2015",
+    period: "2011 to 2015",
     degree: "Bachelor of Computer Science and Engineering",
     institution: "Anna University",
     location: "India",
@@ -90,7 +90,7 @@ export const EXPERIENCE: Experience[] = [
     title: "Technical Co-founder",
     company: "SOOHA",
     location: "Paris",
-    period: "Feb 2026 – Present",
+    period: "Feb 2026 to Present",
     points: [
       "Designed and built a skincare recommendation platform end to end: React/TypeScript admin panel, Flutter mobile app, and a FastAPI + Supabase (PostgreSQL) backend.",
       "Own the architecture and stack decisions, authentication, Stripe payments, deep links and an offline-first cache.",
@@ -102,7 +102,7 @@ export const EXPERIENCE: Experience[] = [
     title: "Independent AI/ML Consultant",
     company: "Pareto.AI, Alignerr, Telus, iMerit & more",
     location: "Remote",
-    period: "Feb 2025 – Present",
+    period: "Feb 2025 to Present",
     points: [
       "Review production Python code on Software Engineering and Machine Learning tracks.",
       "Build LLM evaluation pipelines, scoring model answers on structured rubrics with calibrated standards across reviewers.",
@@ -114,7 +114,7 @@ export const EXPERIENCE: Experience[] = [
     title: "NLP Machine Learning Engineer",
     company: "Adyoulike (OpenWeb)",
     location: "Paris",
-    period: "Mar 2022 – Feb 2024",
+    period: "Mar 2022 to Feb 2024",
     points: [
       "Built an IAB web-page classifier for ad targeting end to end, from crawling to batch inference in production.",
       "Built FastAPI services and Airflow-orchestrated pipelines processing unstructured text at scale, with Redis and GCP storage.",
@@ -126,7 +126,7 @@ export const EXPERIENCE: Experience[] = [
     title: "Data Scientist (Intern)",
     company: "KaisensData",
     location: "Paris",
-    period: "May 2021 – Nov 2021",
+    period: "May 2021 to Nov 2021",
     points: [
       "Designed the data pipeline architecture of an internal product.",
       "Built an NLP system to detect and track cyberbullying on social networks.",
@@ -137,7 +137,7 @@ export const EXPERIENCE: Experience[] = [
     title: "Data Analyst",
     company: "Latentview Analytics",
     location: "India",
-    period: "Nov 2017 – Jul 2019",
+    period: "Nov 2017 to Jul 2019",
     note: "Consultant for BMW and Bisnode",
     points: [
       "Combined and prepared vehicle and warranty data, and built machine learning models to predict defects and failures.",
@@ -148,7 +148,7 @@ export const EXPERIENCE: Experience[] = [
     title: "Software Developer",
     company: "91digital Web Pvt Ltd",
     location: "India",
-    period: "Jun 2015 – Aug 2017",
+    period: "Jun 2015 to Aug 2017",
     points: [
       "Built a real-time price update algorithm (refresh every 2 to 5 minutes) and large-scale multi-source crawlers.",
       "Built payment and address detection models, from training and testing to performance optimisation.",
@@ -236,6 +236,8 @@ export type Project = {
   id: string;
   title: string;
   context: string;
+  place: string;
+  year: string;
   category: ProjectCategory;
   description: string;
   impact: string;
@@ -247,6 +249,8 @@ export const PROJECTS: Project[] = [
     id: "sooha-rag",
     title: "Skin Report RAG Assistant",
     context: "SOOHA",
+    place: "Paris, France",
+    year: "2026",
     category: "ai",
     description:
       "A RAG chatbot that answers user questions and explains each skin report, plus a guided conversational flow that calls a computer vision model and produces structured reports.",
@@ -257,6 +261,8 @@ export const PROJECTS: Project[] = [
     id: "iab-content-classifier",
     title: "IAB Web-Page Classifier",
     context: "Adyoulike (OpenWeb)",
+    place: "Paris, France",
+    year: "2023",
     category: "ai",
     description:
       "End-to-end classification for ad targeting: crawling, text processing and fine-tuned Longformer / BERT models running batch inference in production.",
@@ -267,6 +273,8 @@ export const PROJECTS: Project[] = [
     id: "llm-evaluation",
     title: "LLM Evaluation Pipelines",
     context: "Independent consulting",
+    place: "Remote",
+    year: "2025",
     category: "ai",
     description:
       "Rubric-based scoring of model answers with calibrated standards across reviewers, open-ended prompt design, and production Python code review.",
@@ -277,6 +285,8 @@ export const PROJECTS: Project[] = [
     id: "sooha-platform",
     title: "SOOHA Platform",
     context: "Technical co-founder",
+    place: "Paris, France",
+    year: "2026",
     category: "fullstack",
     description:
       "A skincare recommendation platform from spec to production: React/TypeScript admin panel, Flutter mobile app and a FastAPI + Supabase backend with auth, Stripe payments, deep links and an offline-first cache.",
@@ -287,6 +297,8 @@ export const PROJECTS: Project[] = [
     id: "sooha-recs",
     title: "Content-Based Recommendations",
     context: "SOOHA",
+    place: "Paris, France",
+    year: "2026",
     category: "fullstack",
     description:
       "Product recommendations built from product tags, skin type and skin concerns, using embeddings and similarity search inside the platform backend.",
@@ -297,6 +309,8 @@ export const PROJECTS: Project[] = [
     id: "text-services",
     title: "Production Text Services",
     context: "Adyoulike (OpenWeb)",
+    place: "Paris, France",
+    year: "2023",
     category: "fullstack",
     description:
       "FastAPI services and pipelines processing unstructured text at scale, orchestrated with Airflow, backed by Redis and GCP storage, with models served through APIs and monitored in production.",
@@ -307,6 +321,8 @@ export const PROJECTS: Project[] = [
     id: "cyber-bullying-detection",
     title: "Cyberbullying Detection",
     context: "KaisensData",
+    place: "Paris, France",
+    year: "2021",
     category: "data",
     description:
       "An NLP system that detects and tracks cyberbullying on social networks, on top of a data pipeline architecture designed for an internal product.",
@@ -317,6 +333,8 @@ export const PROJECTS: Project[] = [
     id: "predictive-vehicle-maintenance",
     title: "Predictive Vehicle Maintenance",
     context: "Latentview · BMW",
+    place: "India",
+    year: "2018",
     category: "data",
     description:
       "Vehicle and warranty data combined and prepared to train machine learning models that predict defects and failures.",
@@ -327,6 +345,8 @@ export const PROJECTS: Project[] = [
     id: "realtime-price-update",
     title: "Real-Time Price Engine",
     context: "91digital",
+    place: "India",
+    year: "2016",
     category: "data",
     description:
       "A price update algorithm refreshing every 2 to 5 minutes, fed by large-scale multi-source crawlers, alongside payment and address detection models.",
@@ -352,4 +372,33 @@ export const PUBLICATIONS = [
     publisher: "Emerald Publishing",
     date: "November 2020",
   },
+];
+
+/** Greetings for the opening preloader: her own languages first. */
+export const GREETINGS = ["Hello", "Bonjour", "வணக்கம்", "Hola", "Ciao", "Hallo", "Olá", "Namaste"];
+
+export const SERVICES = [
+  {
+    id: "fullstack",
+    title: "Full-stack products",
+    body: "Complete web and mobile products from specification to production: React and TypeScript front ends, Flutter apps and FastAPI backends on PostgreSQL, with auth, payments and CI/CD.",
+  },
+  {
+    id: "ai",
+    title: "AI & LLM features",
+    body: "RAG assistants, embeddings and similarity search, LLM evaluation and fine-tuned transformers, designed to be measurable and useful rather than demos.",
+  },
+  {
+    id: "data",
+    title: "Data & ML pipelines",
+    body: "Airflow-orchestrated pipelines, batch inference and production NLP services on GCP, monitored and built to keep running.",
+  },
+];
+
+/** Projects shown on the home page. */
+export const FEATURED_PROJECT_IDS = [
+  "sooha-platform",
+  "sooha-rag",
+  "iab-content-classifier",
+  "llm-evaluation",
 ];

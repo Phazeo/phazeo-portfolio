@@ -1,12 +1,13 @@
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion, useSpring } from "motion/react";
+import type { PointerEvent, ReactNode } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** Fades content up each time it enters the viewport. */
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 40,
   className,
 }: {
   children: ReactNode;
@@ -19,43 +20,134 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.9, ease: EASE, delay }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Small gold mono label such as "01 — About". */
-export function Eyebrow({ children, center = false }: { children: ReactNode; center?: boolean }) {
+/** Large heading whose lines rise out of a mask, replaying on every pass. */
+export function MaskHeading({
+  lines,
+  className = "",
+  as = "h1",
+}: {
+  lines: string[];
+  className?: string;
+  as?: "h1" | "h2";
+}) {
+  const Tag = as === "h1" ? motion.h1 : motion.h2;
   return (
-    <p
-      className={`sr-mono flex items-center gap-3 text-[11px] text-(--sr-gold) ${
-        center ? "justify-center" : ""
-      }`}
+    <Tag
+      className={className}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: false, amount: 0.4 }}
+      transition={{ staggerChildren: 0.09 }}
     >
-      {center && <span aria-hidden="true" className="h-px w-8 bg-(--sr-gold)" />}
-      {children}
-    </p>
+      {lines.map((line) => (
+        <span key={line} className="block overflow-hidden pb-[0.1em]">
+          <motion.span
+            className="block"
+            variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
+            transition={{ duration: 0.9, ease: EASE }}
+          >
+            {line}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
   );
 }
 
-export function Tag({ children }: { children: ReactNode }) {
+/**
+ * Wraps a control so it leans toward the cursor and springs back.
+ * Mouse only; touch and reduced-motion visitors get a still button.
+ */
+export function Magnetic({
+  children,
+  strength = 0.35,
+  className = "inline-block",
+}: {
+  children: ReactNode;
+  strength?: number;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const x = useSpring(0, { stiffness: 200, damping: 14, mass: 0.3 });
+  const y = useSpring(0, { stiffness: 200, damping: 14, mass: 0.3 });
+  const onMove = (e: PointerEvent<HTMLSpanElement>) => {
+    if (reduce || e.pointerType !== "mouse") {
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * strength);
+    y.set((e.clientY - (r.top + r.height / 2)) * strength);
+  };
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
   return (
-    <span className="sr-mono rounded-full border border-(--sr-line) px-2.5 py-1 text-[10px] tracking-[0.12em] text-(--sr-muted)">
+    <motion.span
+      className={className}
+      style={{ x, y }}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+    >
       {children}
+    </motion.span>
+  );
+}
+
+/**
+ * Pill or circle whose fill rises from the bottom on hover. `as` lets the
+ * same look wrap a button, a link, or a router link (via children render).
+ */
+export function FillPill({
+  children,
+  tone = "light",
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: "light" | "dark" | "blue";
+  className?: string;
+}) {
+  const base =
+    tone === "blue"
+      ? "bg-(--sr-blue) text-white"
+      : tone === "dark"
+        ? "border border-white/20 text-white"
+        : "border border-(--sr-line) text-(--sr-ink)";
+  const fill =
+    tone === "blue"
+      ? "bg-(--sr-blue-hover)"
+      : tone === "dark"
+        ? "bg-(--sr-blue)"
+        : "bg-(--sr-blue)";
+  const hoverText = tone === "light" ? "group-hover:text-white" : "";
+  return (
+    <span
+      className={`group relative inline-flex items-center justify-center overflow-hidden ${base} ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-full h-[150%] rounded-[50%] ${fill} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[85%]`}
+      />
+      <span className={`relative transition-colors duration-300 ${hoverText}`}>{children}</span>
     </span>
   );
 }
 
-export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
+export function ArrowDownRight({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M5 12h14M13 6l6 6-6 6"
+        d="M6 6l12 12M18 8v10H8"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -63,18 +155,29 @@ export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function GitHubIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function ArrowRight({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 2.839 1.236 2.839 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.609-2.807 5.624-5.479 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 12h16M14 6l6 6-6 6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-export function LinkedInIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function GlobeIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M5 7h14M5 17h14"
+        stroke="currentColor"
+        strokeWidth="1.3"
+      />
     </svg>
   );
 }

@@ -2,12 +2,12 @@ import type { ProfileSeo, ProfileTheme } from "#kit";
 
 export const theme: ProfileTheme = {
   cssVariables: {
-    "--color-primary": "#b8760e",
-    "--color-primary-hover": "#9a6209",
-    "--color-secondary": "#2b46d6",
-    "--color-accent": "#e7ac45",
-    "--color-background": "#f7f8fb",
-    "--font-heading": "'Space Grotesk Variable', 'Inter Variable', sans-serif",
+    "--color-primary": "#455ce9",
+    "--color-primary-hover": "#334bd3",
+    "--color-secondary": "#1c1d20",
+    "--color-accent": "#455ce9",
+    "--color-background": "#ffffff",
+    "--font-heading": "'Inter Variable', system-ui, sans-serif",
     "--font-body": "'Inter Variable', system-ui, sans-serif",
   },
 };

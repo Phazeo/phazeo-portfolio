@@ -1,64 +1,54 @@
-import "#kit/fonts/space-grotesk-latin.css";
-import "#kit/fonts/playfair-display-latin.css";
 import "./styles.css";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-import { About } from "./components/About";
 import { Chatbot } from "./components/Chatbot";
-import { Contact } from "./components/Contact";
-import { Experience } from "./components/Experience";
-import { Hero } from "./components/Hero";
-import { type ColorMode, Navigation } from "./components/Navigation";
-import { Projects } from "./components/Projects";
-import { Publications } from "./components/Publications";
-import { Skills } from "./components/Skills";
+import { Preloader } from "./components/Preloader";
+import { AboutPage } from "./pages/About";
+import { ContactPage } from "./pages/Contact";
+import { HomePage } from "./pages/Home";
+import { WorkPage } from "./pages/Work";
+import { type Route, RouterProvider } from "./router";
 import { applyJobSearchSeo } from "./seo";
 
-const STORAGE_KEY = "sr-portfolio-theme";
+const TITLES: Record<Route, string> = {
+  home: "",
+  work: "Work",
+  about: "About",
+  contact: "Contact",
+};
 
-function initialMode(): ColorMode {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") {
-      return stored;
-    }
-  } catch {
-    // Storage can be blocked; fall back to the system preference.
+function Page({ route }: { route: Route }) {
+  // Keep the SEO title for home; prefix the page name elsewhere.
+  useEffect(() => {
+    const base = document.title.replace(/^(Work|About|Contact) · /, "");
+    document.title = TITLES[route] ? `${TITLES[route]} · ${base}` : base;
+  }, [route]);
+
+  switch (route) {
+    case "work":
+      return <WorkPage />;
+    case "about":
+      return <AboutPage />;
+    case "contact":
+      return <ContactPage />;
+    default:
+      return <HomePage />;
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 /**
  * Sowmipriya Portfolio - Version 1
- * Editorial layout: Full-stack, AI and ML engineering in one story.
- * Includes an interactive chatbot for Q&A about Sowmipriya.
+ * A small multi-page site (Home, Work, About, Contact) with curtain page
+ * transitions, a greeting preloader and a Q&A chatbot.
  */
 export default function SowmipriyaProfilePage() {
-  const [mode, setMode] = useState<ColorMode>(initialMode);
-
   useEffect(() => applyJobSearchSeo(), []);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, mode);
-    } catch {
-      // Ignore: the toggle still works for this visit.
-    }
-  }, [mode]);
-
   return (
-    <div className="sr-root min-h-screen" data-theme={mode}>
-      <Navigation mode={mode} onToggle={() => setMode((m) => (m === "dark" ? "light" : "dark"))} />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Publications />
-        <Contact />
-      </main>
+    <div className="sr-root relative min-h-screen">
+      <Preloader />
+      <RouterProvider>{(route) => <Page key={route} route={route} />}</RouterProvider>
       <Chatbot />
     </div>
   );
