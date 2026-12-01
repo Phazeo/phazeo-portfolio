@@ -5,15 +5,17 @@
 
 export const BOT_NAME = "Sowmi Bot";
 export const BOT_GREETING =
-  'Hi! I\'m here to help you learn more about Sowmipriya. You can ask about her experience, skills, projects, education, publications, or how to get in touch. Try: "What does she do?" or "Tell me about her experience".';
+  'Hi! I\'m here to help you learn more about Sowmipriya. Ask about her experience, skills, projects, education, publications, or how to connect. Try: "What does she do?" or "Tell me about SOOHA".';
 
 interface KnowledgeEntry {
   keywords: string[];
   answer: string;
 }
 
+const CONNECT =
+  "The best way to reach Sowmipriya is through LinkedIn (linkedin.com/in/sowmipriya-rajendiran-9b6a0a11a) or GitHub (github.com/sowmipriya). Links are in the Contact section.";
+
 export const KNOWLEDGE: KnowledgeEntry[] = [
-  // Who / role
   {
     keywords: [
       "who",
@@ -24,130 +26,121 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "profession",
       "occupation",
       "work as",
-      "do for living",
     ],
     answer:
-      "Sowmipriya Rajendiran is a Data Scientist and Machine Learning Engineer. She specializes in Large Language Models (LLM), NLP, and applied AI-building intelligent moderation systems, classifiers, and data pipelines that drive real-world impact.",
+      "Sowmipriya Rajendiran is a Full-Stack & AI/ML Engineer. She ships complete products (React/TypeScript, Flutter, FastAPI, PostgreSQL) and builds the LLM, RAG and NLP features that make them smart.",
   },
   {
-    keywords: ["name", "who is she", "about sowmi", "about her"],
+    keywords: ["name", "who is she", "about sowmi", "about her", "summary"],
     answer:
-      "Sowmipriya Rajendiran is a Data Scientist & ML Engineer based in Paris, France. She has 5+ years of experience, focuses on LLMs and NLP, and holds a Master's in Big Data and Data Science from CY Cergy Paris University.",
+      "Sowmipriya is a software engineer with 7+ years across software development, data and machine learning, based in the Paris region. She is technical co-founder of SOOHA and holds a Master's in Big Data and Data Science from CY Cergy Paris University.",
   },
-  // Location / contact
   {
     keywords: ["where", "location", "based", "live", "city", "country", "paris", "france"],
     answer:
-      "Sowmipriya is based in Paris, France. You can reach her by email at priyasowmi94@gmail.com. Scroll to the Contact section for more details.",
+      "Sowmipriya is based in the Paris region, France, and is open to on-site, hybrid and remote roles.",
   },
   {
-    keywords: ["contact", "email", "phone", "reach", "get in touch", "hire", "linkedin"],
-    answer:
-      "Get in touch by email: priyasowmi94@gmail.com. She's open to opportunities in AI, ML, and data science-LLM applications, NLP systems, or data-driven products.",
+    keywords: [
+      "contact",
+      "email",
+      "phone",
+      "reach",
+      "get in touch",
+      "hire",
+      "linkedin",
+      "github",
+      "connect",
+    ],
+    answer: CONNECT,
   },
-  // Experience
   {
     keywords: ["experience", "work", "jobs", "career", "companies", "employed", "current role"],
     answer:
-      "Current: Expert Data at Pareto.AI (Oct '25 – Present), working on LLM training and evaluation. Previous: NLP ML Engineer at Adyoulike (OPENWEB) Paris; Data Scientist at KaisensData; Data Analyst at Latentview (BMW/Bisnode); Software Developer at 91digital. Scroll to the Experience section for the full timeline.",
+      "Current: Technical Co-founder at SOOHA (Feb 2026 to present) and Independent AI/ML Consultant (Feb 2025 to present). Previously: NLP ML Engineer at Adyoulike (OpenWeb), Data Scientist intern at KaisensData, Data Analyst at Latentview (BMW, Bisnode) and Software Developer at 91digital.",
   },
   {
-    keywords: ["pareto", "current job", "current company", "present"],
+    keywords: ["sooha", "co-founder", "cofounder", "startup", "skincare", "current job", "present"],
     answer:
-      "She's currently Expert Data at Pareto.AI (Oct '25 – Present), collaborating on training large language models-crafting prompts and evaluating model performance and response quality.",
+      "At SOOHA she built a skincare recommendation platform end to end: React/TypeScript admin panel, Flutter app, FastAPI + Supabase backend, Stripe payments, auth, deep links and an offline-first cache. AI features include a RAG chatbot that explains the skin report, a computer-vision guided flow and embedding-based recommendations.",
   },
   {
-    keywords: ["adyoulike", "openweb", "ad you like"],
+    keywords: [
+      "consultant",
+      "freelance",
+      "pareto",
+      "alignerr",
+      "telus",
+      "imerit",
+      "superannotate",
+      "mindrift",
+    ],
     answer:
-      "At Adyoulike (OPENWEB) in Paris (Mar '22 – Feb '24) she was NLP Machine Learning Engineer: built in-house AI moderation with LLMs, created an IAB classifier from scratch for web page categorization, and did high-precision data labeling for NLP datasets.",
+      "As an independent AI/ML consultant (Pareto.AI, Alignerr, Telus, iMerit, SuperAnnotate, Mindrift) she reviews production Python code, builds rubric-based LLM evaluation pipelines and prepares ML code for batch deployment.",
   },
   {
-    keywords: ["kaisens", "kaisensdata"],
+    keywords: ["adyoulike", "openweb", "ad you like", "iab", "classifier", "longformer", "bert"],
     answer:
-      "At KaisensData (May '21 – Nov '21) she was Data Scientist (Intern): built an ML/NLP system to detect and track cyberbullying and harassment on social media, and ensured annotation quality for ML training.",
+      "At Adyoulike (OpenWeb), Mar 2022 to Feb 2024, she built an IAB web-page classifier from crawling to batch inference, FastAPI services and Airflow pipelines with Redis and GCP, and fine-tuned BERT/Longformer models.",
+  },
+  {
+    keywords: ["kaisens", "kaisensdata", "cyberbullying", "cyber bullying"],
+    answer:
+      "At KaisensData (May to Nov 2021) she designed a product's data pipeline architecture and built an NLP system to detect and track cyberbullying on social networks.",
   },
   {
     keywords: ["latentview", "bmw", "bisnode"],
     answer:
-      "At Latentview Analytics (Nov '17 – Jul '19), as Data Analyst consultant for BMW and Bisnode: built interactive visualizations, predictive models for vehicle defect/breakdown patterns using vehicle and warranty data.",
+      "At Latentview Analytics (Nov 2017 to Jul 2019), consulting for BMW and Bisnode, she prepared vehicle and warranty data and built ML models to predict defects and failures.",
   },
   {
-    keywords: ["91digital"],
+    keywords: ["91digital", "price", "crawler"],
     answer:
-      "At 91digital Web Private Ltd (June '15 – Aug '17) she was Software Developer: developed a real-time price update algorithm refreshing product prices every 2–5 minutes.",
-  },
-  // Skills
-  {
-    keywords: ["skills", "technologies", "tech stack", "tools", "expertise", "proficient", "knows"],
-    answer:
-      "Key areas: AI & LLM (RAG, prompt engineering, Langchain, Transformers, PyTorch), ML (classification, clustering, model evaluation), Python/R/Scala/JS, Data Engineering (Spark, Kafka, Airflow, DBT, scraping), Databases (MySQL, BigQuery, PostgreSQL), Visualization (Tableau, Looker, Power BI), Cloud (AWS, Databricks, GCP, Azure). Scroll to Skills for the full list.",
+      "At 91digital (Jun 2015 to Aug 2017) she built a real-time price update algorithm (refresh every 2 to 5 minutes), large-scale crawlers, and payment and address detection models.",
   },
   {
-    keywords: ["llm", "language model", "nlp", "natural language"],
+    keywords: ["skills", "technologies", "tech stack", "tools", "expertise", "stack"],
     answer:
-      "She works with Large Language Models and NLP: prompt engineering, model evaluation, RAG, Langchain, Transformers, text classification, and production NLP systems (e.g. moderation, IAB classification).",
+      "Frontend: TypeScript, React, Next.js, Flutter. Backend: Python, FastAPI, REST, GraphQL, Django. Data: PostgreSQL, Supabase, Redis, BigQuery, dbt, Airflow, Kafka. AI/ML: LLM apps, RAG, embeddings, BERT/Longformer, fine-tuning, MLflow. Infra: GCP, Docker, Kubernetes, Terraform, CI/CD.",
+  },
+  {
+    keywords: ["full stack", "fullstack", "frontend", "backend", "react", "flutter", "fastapi"],
+    answer:
+      "On the full-stack side she builds React/TypeScript and Next.js front ends, Flutter mobile apps and FastAPI backends on PostgreSQL/Supabase, with auth, Stripe payments and CI/CD.",
+  },
+  {
+    keywords: ["llm", "language model", "nlp", "rag", "ai", "machine learning", "ml"],
+    answer:
+      "On the AI side she works on LLM applications, RAG, embeddings and similarity search, LLM evaluation, and NLP with fine-tuned transformers (BERT, Longformer).",
   },
   {
     keywords: ["languages spoken", "french", "english", "tamil"],
-    answer: "Languages: English (Fluent), French (Intermediate, DELF B1), Tamil (Native).",
-  },
-  // Education
-  {
-    keywords: [
-      "education",
-      "degree",
-      "university",
-      "study",
-      "graduated",
-      "master",
-      "bachelor",
-      "diploma",
-    ],
-    answer:
-      "Education: Diplôme d'études en langue française (Exatice, Paris, 2024); Master in Big Data and Data Science (CY Cergy Paris University, 2019–2021); Bachelor of Computer Science and Engineering (VRSCET, Anna University, India, 2011–2015).",
+    answer: "Languages: English (fluent), French (DELF B1), Tamil (native).",
   },
   {
-    keywords: ["cy cergy", "anna university", "vrscet", "exatice"],
+    keywords: ["education", "degree", "university", "study", "master", "bachelor", "diploma"],
     answer:
-      "CY Cergy Paris University (Master Big Data & Data Science), VRSCET/Anna University (Bachelor CSE, India), Exatice Paris (French diploma DELF).",
-  },
-  // Projects
-  {
-    keywords: ["projects", "work projects", "what has she built", "built"],
-    answer:
-      "Notable projects: AI Moderation System (LLM-based content moderation at scale); IAB Content Classifier (crawling to scoring for web pages); Cyber Bullying Detection (NLP/ML at KaisensData); Predictive Vehicle Maintenance (BMW/Latentview); Real-Time Price Update Algorithm (91digital). See the Projects section for details.",
+      "Master's in Big Data and Data Science (CY Cergy Paris University, 2019 to 2021), Bachelor of Computer Science and Engineering (Anna University, 2011 to 2015), and DELF B1 (Exatice, Paris, 2024).",
   },
   {
-    keywords: ["moderation", "ai moderation", "content moderation"],
+    keywords: ["projects", "what has she built", "built", "portfolio"],
     answer:
-      "She developed production-grade AI moderation systems using LLMs at Adyoulike (OPENWEB): automated message interception, restricted word detection, and blocking based on ML scores for real-time moderation at scale.",
+      "Highlights: the SOOHA platform and its RAG skin-report assistant, content-based recommendations, the IAB web-page classifier, LLM evaluation pipelines, cyberbullying detection, predictive vehicle maintenance and a real-time price engine. See the Work section.",
   },
-  {
-    keywords: ["iab", "classifier", "content classification"],
-    answer:
-      "She built an IAB classifier from scratch: web crawling, processing, feature extraction, and scoring to categorize web pages accurately at scale (Adyoulike/OPENWEB).",
-  },
-  {
-    keywords: ["cyberbullying", "cyber bullying", "harassment detection"],
-    answer:
-      "At KaisensData she built an ML/NLP system to detect and track cyberbullying and harassment on social media, contributing to safer online environments.",
-  },
-  // Publications
   {
     keywords: ["publications", "papers", "research", "published"],
     answer:
-      "Two publications: (1) 'Unprofessional Problems and Potential Healthcare Risks in Individual's Social Media Use' – National Institute of Health, Jan 2021; (2) 'An Emergency Response System for Injuries During Physical Education Training Using Deep Learning' – Emerald Group Publishing, Nov 2020. See Publications section.",
+      "Two publications: social media use and healthcare risks (journal Work, 2021) and a deep learning emergency response system for injuries in physical education training (Emerald Publishing, 2020).",
   },
-  // General / help
   {
     keywords: ["hello", "hi", "hey", "thanks", "thank you", "bye", "goodbye"],
     answer:
-      "You're welcome! Ask me anything about Sowmipriya-experience, skills, projects, education, or contact-or scroll through her portfolio sections.",
+      "Happy to help! Ask me about Sowmipriya's experience, skills, projects or education, or how to connect with her.",
   },
   {
     keywords: ["help", "what can you do", "how does this work"],
     answer:
-      "I answer questions about Sowmipriya using her portfolio. Try: 'What does she do?', 'Where does she work?', 'What are her skills?', 'Tell me about her projects', 'How can I contact her?', or 'What is her education?'",
+      "I answer questions about Sowmipriya from her portfolio. Try: 'What does she do?', 'Tell me about SOOHA', 'What is her stack?', 'Tell me about her projects' or 'How can I connect?'",
   },
 ];
 

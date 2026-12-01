@@ -2,19 +2,19 @@ import type { ProfileSeo, ProfileTheme } from "#kit";
 
 export const theme: ProfileTheme = {
   cssVariables: {
-    "--color-primary": "#73C7C7",
-    "--color-primary-hover": "#5fb3b3",
-    "--color-secondary": "#A6F1E0",
-    "--color-accent": "#F7CFD8",
-    "--color-background": "#F4F8D3",
-    "--font-heading": "'Playfair Display Variable', serif",
+    "--color-primary": "#455ce9",
+    "--color-primary-hover": "#334bd3",
+    "--color-secondary": "#1c1d20",
+    "--color-accent": "#455ce9",
+    "--color-background": "#ffffff",
+    "--font-heading": "'Inter Variable', system-ui, sans-serif",
     "--font-body": "'Inter Variable', system-ui, sans-serif",
   },
 };
 
 export const seo: ProfileSeo = {
-  title: "Sowmipriya Rajendiran | Data Scientist & ML Engineer",
+  title: "Sowmipriya Rajendiran | Full-Stack, AI & Machine Learning Engineer · Paris",
   description:
-    "Sowmipriya Rajendiran - Experienced Data Scientist & Machine Learning Engineer specializing in LLM, NLP, and applied AI",
+    "Full-stack software engineer and AI/ML engineer in Paris with 7+ years of experience. React, TypeScript, Flutter, Python and FastAPI products with LLM, RAG, NLP and data pipelines on GCP. Open to Full-Stack, AI, ML and NLP engineering roles.",
   ogImage: "profiles/sowmipriya-rajendiran/profile-photo.jpg",
 };

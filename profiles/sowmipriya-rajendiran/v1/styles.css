@@ -1,0 +1,90 @@
+/* Scoped styles for Sowmipriya's portfolio. Everything hangs off .sr-root so nothing leaks. */
+
+.sr-root {
+  --sr-bg: #ffffff;
+  --sr-ink: #1c1d20;
+  --sr-muted: #6b6d72;
+  --sr-faint: #a3a5aa;
+  --sr-line: rgba(28, 29, 32, 0.15);
+  --sr-dark: #1c1d20;
+  --sr-dark-2: #141517;
+  --sr-blue: #455ce9;
+  --sr-blue-hover: #334bd3;
+
+  background: var(--sr-bg);
+  color: var(--sr-ink);
+  font-family: var(--font-body, "Inter Variable", system-ui, sans-serif);
+  overflow-x: clip;
+}
+
+.sr-root ::selection {
+  background: var(--sr-blue);
+  color: #fff;
+}
+
+.sr-display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.sr-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Link underline that draws in from the left on hover. */
+.sr-underline {
+  position: relative;
+}
+
+.sr-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sr-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Slow spin for the globe badge. */
+.sr-spin {
+  animation: sr-spin 14s linear infinite;
+}
+
+@keyframes sr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sr-root a:focus-visible,
+.sr-root button:focus-visible,
+.sr-root input:focus-visible,
+.sr-root textarea:focus-visible {
+  outline: 2px solid var(--sr-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-spin {
+    animation: none;
+  }
+}
+
+.sr-root h1,
+.sr-root h2,
+.sr-root h3 {
+  font-family: inherit;
+}
