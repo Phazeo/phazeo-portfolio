@@ -1,0 +1,169 @@
+/* Scoped styles for Sowmipriya's portfolio. Everything hangs off .sr-root so nothing leaks. */
+
+.sr-root {
+  --sr-bg: #f7f8fb;
+  --sr-surface: #ffffff;
+  --sr-ink: #14161f;
+  --sr-muted: #555b6b;
+  --sr-faint: #b4b9c6;
+  --sr-line: #e3e6ee;
+  --sr-gold: #8f5a06;
+  --sr-gold-fill: #d08c14;
+  --sr-gold-soft: rgba(208, 140, 20, 0.14);
+  --sr-blue: #2b46d6;
+  --sr-blue-soft: rgba(43, 70, 214, 0.16);
+  --sr-grid: rgba(20, 22, 31, 0.05);
+  --sr-shadow: 0 1px 2px rgba(20, 22, 31, 0.04), 0 18px 40px -18px rgba(20, 22, 31, 0.18);
+  --sr-navy: #0d1230;
+  --sr-navy-2: #151b40;
+  --sr-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sr-serif: "Playfair Display Variable", Georgia, serif;
+
+  background: var(--sr-bg);
+  color: var(--sr-ink);
+  font-family: var(--font-body, "Inter Variable", system-ui, sans-serif);
+  overflow-x: clip;
+}
+
+.sr-root[data-theme="dark"] {
+  --sr-bg: #0b0e18;
+  --sr-surface: #131726;
+  --sr-ink: #eef0f6;
+  --sr-muted: #a4aabb;
+  --sr-faint: #4a5068;
+  --sr-line: #252a3d;
+  --sr-gold: #e7ac45;
+  --sr-gold-fill: #e0a23a;
+  --sr-gold-soft: rgba(224, 162, 58, 0.14);
+  --sr-blue: #8fa2ff;
+  --sr-blue-soft: rgba(143, 162, 255, 0.16);
+  --sr-grid: rgba(238, 240, 246, 0.05);
+  --sr-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  --sr-navy: #060814;
+  --sr-navy-2: #0e1226;
+  color-scheme: dark;
+}
+
+.sr-root ::selection {
+  background: var(--sr-gold-fill);
+  color: #14161f;
+}
+
+.sr-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.sr-serif {
+  font-family: var(--sr-serif);
+}
+
+.sr-mono {
+  font-family: var(--sr-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sr-grid-bg {
+  background-image:
+    linear-gradient(var(--sr-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sr-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Gold "tape" highlight behind a heading, like a marker swipe. */
+.sr-tape {
+  position: relative;
+  display: inline;
+  padding: 0.05em 0.35em;
+  background: linear-gradient(
+    100deg,
+    transparent 0.4em,
+    var(--sr-gold-fill) 0.4em,
+    #e7b04d 70%,
+    transparent calc(100% - 0.1em)
+  );
+  color: #14161f;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.sr-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.sr-scroll-line {
+  animation: sr-scroll 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes sr-scroll {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.sr-pulse {
+  animation: sr-pulse 2s ease-out infinite;
+}
+
+@keyframes sr-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+  }
+}
+
+.sr-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-size: 0.95rem;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.sr-field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.sr-field:focus {
+  outline: none;
+  border-color: #e0a23a;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sr-field option {
+  color: #14161f;
+}
+
+.sr-root a:focus-visible,
+.sr-root button:focus-visible {
+  outline: 2px solid var(--sr-gold-fill);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-scroll-line,
+  .sr-pulse {
+    animation: none;
+  }
+}

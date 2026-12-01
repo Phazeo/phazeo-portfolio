@@ -1,156 +1,165 @@
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Publications", href: "#publications" },
-  { label: "Contact", href: "#contact" },
-];
+import { NAV_ITEMS, PROFILE } from "../data/content";
 
-export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const [isOverCoverPhoto, setIsOverCoverPhoto] = useState(true);
+export type ColorMode = "light" | "dark";
+
+export function Navigation({ mode, onToggle }: { mode: ColorMode; onToggle: () => void }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      setIsOverCoverPhoto(window.scrollY < 400);
-
-      const sections = [
-        "hero",
-        "about",
-        "experience",
-        "education",
-        "skills",
-        "projects",
-        "publications",
-        "contact",
-      ];
-      const current = sections.find((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
+    let frame = 0;
+    const ids = NAV_ITEMS.map((item) => item.href.slice(1));
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 24);
+        const current = ids.find((id) => {
+          const rect = document.getElementById(id)?.getBoundingClientRect();
+          return rect ? rect.top <= 120 && rect.bottom >= 120 : false;
+        });
+        setActive(current ?? "");
       });
-      setActiveSection(current || "");
     };
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isOverCoverPhoto
-          ? isOverCoverPhoto && !isScrolled
-            ? "bg-white/80 backdrop-blur-md shadow-md"
-            : "bg-white/95 backdrop-blur-md shadow-lg border-b border-(--color-secondary)/30"
-          : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        scrolled || open
+          ? "border-b border-(--sr-line) bg-(--sr-bg)/85 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <a
-            href="#hero"
-            className="group flex items-center gap-2 text-xl md:text-2xl font-bold transition-all duration-300"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-(--color-primary) rounded-lg blur opacity-75 group-hover:opacity-100 transition-opacity" />
-              <div className="relative w-10 h-10 md:w-12 md:h-12 bg-(--color-primary) rounded-lg flex items-center justify-center text-white font-display font-bold shadow-lg group-hover:scale-110 transition-transform">
-                SR
-              </div>
-            </div>
-            <span
-              className={`hidden sm:block text-(--color-primary) font-display ${
-                isScrolled || isOverCoverPhoto ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-              } transition-opacity`}
-            >
-              Portfolio
-            </span>
-          </a>
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10"
+      >
+        <a href="#hero" className="sr-heading text-lg font-semibold tracking-tight">
+          {PROFILE.firstName}
+          <span className="text-(--sr-gold-fill)"> . </span>
+          <span className="text-(--sr-muted)">{PROFILE.lastName}</span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-2">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
-              return (
+        <ul className="hidden items-center gap-8 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = active === item.href.slice(1);
+            return (
+              <li key={item.href}>
                 <a
-                  key={item.href}
                   href={item.href}
-                  className={`relative px-4 py-2 rounded-lg font-display font-medium text-sm transition-all duration-300 group ${
-                    isActive
-                      ? "bg-(--color-primary) text-white shadow-lg"
-                      : isOverCoverPhoto && !isScrolled
-                        ? "text-gray-800 hover:bg-white/50"
-                        : "text-gray-700 hover:bg-(--color-secondary)/30"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative text-sm transition-colors hover:text-(--sr-ink) ${
+                    isActive ? "text-(--sr-ink)" : "text-(--sr-muted)"
                   }`}
                 >
-                  <span>{item.label}</span>
+                  {item.label}
                   {isActive && (
-                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full" />
+                    <motion.span
+                      layoutId="sr-nav-dot"
+                      className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-(--sr-gold-fill)"
+                    />
                   )}
                 </a>
-              );
-            })}
-          </div>
+              </li>
+            );
+          })}
+        </ul>
 
-          {/* Mobile Menu Button */}
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            onClick={onToggle}
+            aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="grid h-10 w-10 place-items-center rounded-full border border-(--sr-line) text-(--sr-ink) transition-colors hover:border-(--sr-gold-fill)"
           >
-            <svg
-              className="w-6 h-6 text-gray-700"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              {isMobileMenuOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {mode === "dark" ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <a
+            href="#contact"
+            className="hidden rounded-full bg-(--sr-ink) px-5 py-2.5 text-sm font-medium text-(--sr-bg) transition-transform hover:-translate-y-0.5 sm:inline-block"
+          >
+            Let's talk
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="sr-mobile-menu"
+            aria-label="Toggle menu"
+            className="grid h-10 w-10 place-items-center rounded-full border border-(--sr-line) lg:hidden"
+          >
+            <span className="relative block h-3 w-4">
+              <span
+                className={`absolute left-0 h-px w-4 bg-current transition-all ${open ? "top-1.5 rotate-45" : "top-0"}`}
+              />
+              <span
+                className={`absolute left-0 h-px w-4 bg-current transition-all ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+              />
+            </span>
           </button>
         </div>
+      </nav>
 
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden pb-4 space-y-2 animate-fadeIn bg-white/90 backdrop-blur-md rounded-b-lg">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
-              return (
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id="sr-mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden px-5 lg:hidden"
+          >
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href} className="border-t border-(--sr-line)">
                 <a
-                  key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 font-display ${
-                    isActive
-                      ? "bg-(--color-primary) text-white shadow-lg"
-                      : "text-gray-700 hover:bg-(--color-secondary)/30"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setOpen(false)}
+                  className="sr-heading block py-4 text-2xl"
                 >
-                  <span className="font-medium">{item.label}</span>
+                  {item.label}
                 </a>
-              );
-            })}
-          </div>
+              </li>
+            ))}
+          </motion.ul>
         )}
-      </div>
-    </nav>
+      </AnimatePresence>
+    </header>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

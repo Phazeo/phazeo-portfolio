@@ -1,89 +1,79 @@
-const publications = [
-  {
-    id: "social-media-healthcare-risks",
-    title:
-      "Unprofessional Problems and Potential Healthcare Risks in Individual's Social Media Use",
-    publisher: "National Institute of Health",
-    date: "January 3, 2021",
-    icon: "📄",
-    gradient: "var(--color-primary)",
-  },
-  {
-    id: "emergency-response-deep-learning",
-    title:
-      "An Emergency Response System Created to Combat Injuries During Physical Education Training Using Deep Learning",
-    publisher: "Emerald Group Publishing Limited",
-    date: "November 26, 2020",
-    icon: "📚",
-    gradient: "var(--color-secondary)",
-  },
-];
+import { motion } from "motion/react";
+
+import { PUBLICATIONS } from "../data/content";
+import { EASE, Eyebrow, Reveal } from "./ui";
 
 export function Publications() {
   return (
-    <section id="publications" className="bg-(--color-background) relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute top-0 left-0 w-full h-full"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.4'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v22H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z'/%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div className="text-center mb-12">
-          <div className="inline-block mb-4">
-            <div className="w-16 h-16 bg-(--color-primary) rounded-2xl flex items-center justify-center text-3xl shadow-lg">
-              📚
-            </div>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 bg-linear-to-r from-(--color-primary) via-(--color-secondary) to-(--color-accent) bg-clip-text text-transparent">
+    <section id="publications" className="relative scroll-mt-20 px-5 py-28 md:px-10 lg:py-36">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <Eyebrow>05 — Research</Eyebrow>
+          <h2 className="sr-heading mt-3 bg-linear-to-r from-(--sr-ink) to-(--sr-muted) bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-7xl">
             Publications
           </h2>
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <div className="h-1 w-12 bg-(--color-primary) rounded-full" />
-            <div className="h-1 w-8 bg-(--color-secondary) rounded-full" />
-            <div className="h-1 w-12 bg-(--color-accent) rounded-full" />
-          </div>
-        </div>
-        <div className="space-y-6 max-w-4xl">
-          {publications.map((pub) => (
-            <div
+        </Reveal>
+
+        <div className="mt-14 space-y-8">
+          {PUBLICATIONS.map((pub, i) => (
+            <motion.article
               key={pub.id}
-              className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-(--color-primary)/30 relative overflow-hidden"
+              initial={{ opacity: 0, y: 50, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.9, ease: EASE }}
+              className="grid overflow-hidden rounded-[2rem] border border-(--sr-line) bg-(--sr-surface) shadow-(--sr-shadow) md:grid-cols-[1.4fr_1fr]"
             >
-              <div
-                className="absolute top-0 right-0 w-32 h-32 opacity-10 rounded-full blur-3xl"
-                style={{ backgroundColor: pub.gradient }}
-              />
-              <div className="relative z-10">
-                <div className="flex items-start gap-4 mb-4">
-                  <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl shadow-lg shrink-0"
-                    style={{ backgroundColor: pub.gradient }}
-                  >
-                    {pub.icon}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-display font-bold text-gray-900 mb-4 leading-tight">
-                      {pub.title}
-                    </h3>
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                      <div>
-                        <p className="font-display font-semibold" style={{ color: pub.gradient }}>
-                          {pub.publisher}
-                        </p>
-                        <p className="text-sm text-gray-600 mt-1">{pub.date}</p>
-                      </div>
-                    </div>
-                  </div>
+              <div className="p-8 md:p-12">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="sr-heading text-3xl font-bold text-(--sr-muted)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="sr-mono rounded-full border border-(--sr-line) px-3 py-1 text-[9px] text-(--sr-muted)">
+                    {pub.tag}
+                  </span>
                 </div>
+                <h3 className="sr-heading mt-5 text-xl leading-snug font-semibold md:text-2xl">
+                  {pub.title}
+                </h3>
+                <p className="mt-4 text-sm text-(--sr-blue)">{pub.publisher}</p>
+                <p className="sr-mono mt-1 text-[10px] text-(--sr-muted)">{pub.date}</p>
               </div>
-            </div>
+              <PaperArt index={i} />
+            </motion.article>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function PaperArt({ index }: { index: number }) {
+  const lines = [80, 64, 72, 50, 76, 58];
+  return (
+    <div className="relative hidden min-h-56 place-items-center bg-linear-to-br from-(--sr-gold-soft) to-(--sr-blue-soft) md:grid">
+      <motion.div
+        className="w-36 rounded-lg bg-(--sr-surface) p-4 shadow-(--sr-shadow)"
+        initial={{ rotate: index % 2 ? 8 : -8, y: 20 }}
+        whileInView={{ rotate: index % 2 ? 4 : -4, y: 0 }}
+        whileHover={{ rotate: 0, scale: 1.05 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: EASE }}
+        aria-hidden="true"
+      >
+        <div className="mb-3 h-2 w-3/4 rounded-full bg-(--sr-gold-fill)" />
+        {lines.map((w) => (
+          <div
+            key={w}
+            className="mb-2 h-1.5 rounded-full bg-(--sr-line)"
+            style={{ width: `${w}%` }}
+          />
+        ))}
+        <div className="mt-3 grid grid-cols-2 gap-1.5">
+          <div className="h-8 rounded bg-(--sr-blue-soft)" />
+          <div className="h-8 rounded bg-(--sr-gold-soft)" />
+        </div>
+      </motion.div>
+    </div>
   );
 }

@@ -1,175 +1,118 @@
-const experiences = [
-  {
-    id: "pareto-ai",
-    title: "Expert Data",
-    company: "Pareto.AI",
-    location: "Remote",
-    period: "Oct '25 - Present",
-    icon: "🤖",
-    gradient: "var(--color-primary)",
-    description: [
-      "Collaborating with the Pareto AI team on training large language models, focusing on crafting open-ended prompts and evaluating model performance and response quality.",
-      "Contributing to LLM training pipelines and quality assessment frameworks.",
-    ],
-  },
-  {
-    id: "adyoulike-openweb",
-    title: "NLP Machine Learning Engineer",
-    company: "Adyoulike (OPENWEB)",
-    location: "Paris, France",
-    period: "Mar '22 - Feb '24 (24 months)",
-    icon: "🧠",
-    gradient: "var(--color-secondary)",
-    description: [
-      "Developed in-house AI moderation systems using state-of-the-art language models (LLM), focusing on automated message interception, restricted word detection, and blocking based on ML model scores.",
-      "Built an IAB classifier from scratch capable of accurately categorizing various web pages (crawling to scoring), enabling precise content classification at scale.",
-      "Performed high-precision data labeling and annotation for NLP and document-centric datasets, including entity tagging, field extraction, and structured/unstructured text classification.",
-    ],
-  },
-  {
-    id: "kaisens-data",
-    title: "Data Scientist (Intern)",
-    company: "KaisensData",
-    location: "Paris, France",
-    period: "May '21 - Nov '21",
-    icon: "🔬",
-    gradient: "var(--color-primary)",
-    description: [
-      "Built a machine learning system using NLP that detects and tracks cyber bullying and harassment in social media, contributing to safer online environments.",
-      "Ensured annotation quality and consistency by following strict labeling guidelines, supporting OCR-based document intelligence and downstream machine learning model training.",
-    ],
-  },
-  {
-    id: "latentview-analytics",
-    title: "Data Analyst",
-    company: "Latentview Analytics",
-    location: "India",
-    period: "Nov '17 - Jul '19 (20 months)",
-    note: "Consultant for BMW and Bisnode",
-    icon: "📊",
-    gradient: "var(--color-secondary)",
-    description: [
-      "Created and maintained rich interactive visualizations through data interpretation and analysis, integrating various reporting components from multiple data sources.",
-      "Built predictive models to forecast defect and breakdown patterns by comparing vehicle data to warranty data, enabling proactive maintenance strategies.",
-    ],
-  },
-  {
-    id: "91digital",
-    title: "Software Developer",
-    company: "91digital Web Private Ltd",
-    location: "India",
-    period: "June '15 - Aug '17 (26 months)",
-    icon: "💻",
-    gradient: "var(--color-primary)",
-    description: [
-      "Developed real-time price changes algorithm capable of refreshing product prices every 2-5 minutes automatically, ensuring accurate and up-to-date pricing information.",
-    ],
-  },
-];
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useRef } from "react";
+
+import { EXPERIENCE } from "../data/content";
+import { Eyebrow, Reveal } from "./ui";
+
+/** A gently wandering vertical path, 1000 units tall. */
+const WAVE = (() => {
+  let d = "M20 0";
+  const segments = 10;
+  for (let i = 0; i < segments; i++) {
+    const y0 = (i * 1000) / segments;
+    const y1 = ((i + 1) * 1000) / segments;
+    const dx = i % 2 === 0 ? 9 : -9;
+    d += ` C${20 + dx} ${y0 + 30}, ${20 + dx} ${y1 - 30}, 20 ${y1}`;
+  }
+  return d;
+})();
 
 export function Experience() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start 75%", "end 60%"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+
   return (
-    <section id="experience" className="bg-(--color-background) relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute top-0 left-0 w-full h-full"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.4'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2V0h2v22H20v-1.5zM0 20h2v20H0V20zm4 0h2v20H4V20zm4 0h2v20H8V20zm4 0h2v20h-2V20zm4 0h2v20h-2V20zm4 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2zm0 4h20v2H20v-2z'/%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div className="text-center mb-12">
-          <div className="inline-block mb-4">
-            <div className="w-16 h-16 bg-(--color-primary) rounded-2xl flex items-center justify-center text-3xl shadow-lg">
-              💼
-            </div>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 bg-linear-to-r from-(--color-primary) via-(--color-secondary) to-(--color-accent) bg-clip-text text-transparent">
-            Experience
+    <section
+      id="experience"
+      className="relative scroll-mt-20 overflow-hidden px-5 py-28 md:px-10 lg:py-36"
+    >
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="text-center">
+          <Eyebrow center>02 — Experience</Eyebrow>
+          <h2 className="sr-heading mt-4 text-4xl font-medium md:text-5xl">
+            Where I've <span className="sr-serif italic">built</span>
           </h2>
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <div className="h-1 w-12 bg-(--color-primary) rounded-full" />
-            <div className="h-1 w-8 bg-(--color-secondary) rounded-full" />
-            <div className="h-1 w-12 bg-(--color-accent) rounded-full" />
-          </div>
-        </div>
-        <div className="relative">
-          <div className="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-linear-to-b from-(--color-primary) via-(--color-secondary) to-(--color-accent)" />
+          <p className="mx-auto mt-4 max-w-lg text-(--sr-muted)">
+            From crawlers and pricing engines to production NLP and a product of my own.
+          </p>
+        </Reveal>
 
-          <div className="space-y-8">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="relative">
-                <div className="hidden md:block absolute left-0 top-6 w-16 h-16 flex items-center justify-center">
-                  <div
-                    className="w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-2xl z-10"
-                    style={{ backgroundColor: exp.gradient }}
-                  >
-                    {exp.icon}
-                  </div>
-                </div>
+        <div ref={trackRef} className="relative mt-20">
+          <svg
+            className="absolute top-0 left-2 h-full w-10 md:left-1/2 md:-translate-x-1/2"
+            viewBox="0 0 40 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d={WAVE}
+              fill="none"
+              stroke="var(--sr-line)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+            <motion.path
+              d={WAVE}
+              fill="none"
+              stroke="var(--sr-gold-fill)"
+              strokeWidth="2.5"
+              vectorEffect="non-scaling-stroke"
+              style={{
+                pathLength: reduce ? 1 : progress,
+                filter: "drop-shadow(0 0 6px rgba(208,140,20,0.45))",
+              }}
+            />
+          </svg>
 
-                <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 ml-0 md:ml-20 border-(--color-primary)/30">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="text-3xl md:hidden">{exp.icon}</span>
-                        <h3 className="text-xl md:text-2xl font-display font-bold text-gray-900">
-                          {exp.title}
-                        </h3>
+          <ol className="space-y-14 md:space-y-20">
+            {EXPERIENCE.map((job, i) => {
+              const left = i % 2 === 0;
+              return (
+                <li key={job.id} className="relative grid pl-12 md:grid-cols-2 md:gap-20 md:pl-0">
+                  <span
+                    className="absolute top-8 left-[28px] z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-[3px] border-(--sr-bg) bg-(--sr-gold-fill) md:left-1/2"
+                    aria-hidden="true"
+                  />
+                  <Reveal y={32} className={left ? "md:col-start-1" : "md:col-start-2"}>
+                    <article className="group rounded-2xl border border-(--sr-line) bg-(--sr-surface) p-7 shadow-(--sr-shadow) transition-transform duration-500 hover:-translate-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="sr-mono text-[10px] text-(--sr-gold)">
+                          {String(i + 1).padStart(2, "0")} · {job.period}
+                        </p>
+                        <p className="text-xs text-(--sr-muted)">{job.location}</p>
                       </div>
-                      <p
-                        className="text-lg font-display font-semibold mb-1"
-                        style={{ color: exp.gradient }}
-                      >
-                        {exp.company}
-                      </p>
-                      {exp.note && <p className="text-sm text-gray-600 italic mb-2">{exp.note}</p>}
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <svg
-                          className="w-4 h-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                          />
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                          />
-                        </svg>
-                        <span>{exp.location}</span>
-                        <span>•</span>
-                        <span>{exp.period}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <ul className="space-y-3 mt-6">
-                    {exp.description.map((item) => (
-                      <li key={item} className="text-gray-700 leading-relaxed flex items-start">
-                        <span
-                          className="mr-3 mt-1 text-xl font-bold"
-                          style={{ color: exp.gradient }}
-                        >
-                          ▸
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
+                      <h3 className="sr-heading mt-3 text-xl font-medium md:text-2xl">
+                        {job.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-(--sr-blue)">{job.company}</p>
+                      {job.note && (
+                        <p className="mt-1 text-xs text-(--sr-muted) italic">{job.note}</p>
+                      )}
+                      <ul className="mt-5 space-y-2.5">
+                        {job.points.map((point) => (
+                          <li
+                            key={point.slice(0, 32)}
+                            className="flex gap-3 text-sm leading-relaxed text-(--sr-muted)"
+                          >
+                            <span
+                              className="mt-2 h-1 w-3 shrink-0 rounded-full bg-(--sr-gold-fill)"
+                              aria-hidden="true"
+                            />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

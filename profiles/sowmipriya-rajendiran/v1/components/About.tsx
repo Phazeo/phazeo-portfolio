@@ -1,140 +1,91 @@
+import { motion } from "motion/react";
+
+import { ABOUT_PARAGRAPHS, EDUCATION, FOCUS_AREAS, SPOKEN_LANGUAGES } from "../data/content";
+import { EASE, Eyebrow, Reveal } from "./ui";
+
 export function About() {
   return (
-    <section id="about" className="bg-(--color-background) relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute top-0 left-0 w-full h-full"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div className="text-center mb-12">
-          <div className="inline-block mb-4">
-            <div className="w-16 h-16 bg-(--color-primary) rounded-2xl flex items-center justify-center text-3xl shadow-lg">
-              👤
-            </div>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 bg-linear-to-r from-(--color-primary) via-(--color-secondary) to-(--color-accent) bg-clip-text text-transparent">
-            About Me
+    <section id="about" className="relative scroll-mt-20 px-5 py-28 md:px-10 lg:py-36">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <Eyebrow>01 — About</Eyebrow>
+          <h2 className="sr-heading mt-4 text-3xl leading-tight font-medium md:text-5xl">
+            <motion.span
+              className="sr-tape"
+              initial={{ backgroundSize: "0% 100%" }}
+              whileInView={{ backgroundSize: "100% 100%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: EASE, delay: 0.2 }}
+              style={{ backgroundRepeat: "no-repeat" }}
+            >
+              The story behind the stack
+            </motion.span>
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-8 items-start">
-          <div className="space-y-6">
-            <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-(--color-primary)/30 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-(--color-primary) rounded-full blur-3xl opacity-20 group-hover:opacity-30 transition-opacity" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-14 h-14 bg-(--color-primary) rounded-xl flex items-center justify-center text-2xl shadow-lg">
-                    🤖
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-gray-900">
-                    AI & ML Expertise
-                  </h3>
-                </div>
-                <p className="text-gray-700 leading-relaxed">
-                  I'm an experienced Data Scientist and Machine Learning Engineer with a strong
-                  focus on Large Language Models, Natural Language Processing, and applied AI
-                  systems. My work spans from developing production-grade AI moderation systems to
-                  building end-to-end classification pipelines that process millions of data points.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-(--color-secondary)/30 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-(--color-secondary) rounded-full blur-3xl opacity-20 group-hover:opacity-30 transition-opacity" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-14 h-14 bg-(--color-secondary) rounded-xl flex items-center justify-center text-2xl shadow-lg">
-                    ⚡
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-gray-900">
-                    Real-World Impact
-                  </h3>
-                </div>
-                <p className="text-gray-700 leading-relaxed">
-                  With expertise in prompt engineering, model evaluation, and data curation, I've
-                  contributed to training large language models and developed systems that
-                  automatically detect and moderate content at scale. My background includes
-                  building predictive models for enterprise clients, creating real-time data
-                  processing algorithms, and ensuring high-quality data annotation for ML training
-                  pipelines.
-                </p>
-              </div>
-            </div>
+        <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <p className="sr-mono text-[10px] text-(--sr-muted)">education</p>
+            <ol className="mt-6 space-y-6">
+              {EDUCATION.map((item, i) => (
+                <li key={item.id} className="relative pl-10">
+                  <span
+                    className="absolute top-6 left-0 h-3 w-3 rounded-full bg-(--sr-gold-fill)"
+                    aria-hidden="true"
+                  />
+                  {i < EDUCATION.length - 1 && (
+                    <span
+                      className="absolute top-9 left-[5px] h-[calc(100%+0.5rem)] w-px bg-(--sr-gold-fill)/50"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Reveal delay={i * 0.08}>
+                    <div className="rounded-r-xl border border-l-4 border-(--sr-line) border-l-(--sr-gold-fill) bg-(--sr-surface) p-6 shadow-(--sr-shadow)">
+                      <p className="sr-mono text-[10px] text-(--sr-gold)">{item.period}</p>
+                      <h3 className="sr-heading mt-2 text-lg font-medium">{item.degree}</h3>
+                      <p className="mt-1 text-sm text-(--sr-muted)">
+                        {item.institution} · {item.location}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="space-y-6">
-            <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-(--color-primary) relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-(--color-primary) rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-14 h-14 bg-(--color-accent) rounded-xl flex items-center justify-center text-2xl shadow-lg">
-                    🎓
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-gray-900">
-                    Education & Passion
-                  </h3>
-                </div>
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  I hold a Master's in Big Data and Data Science from CY Cergy Paris University and
-                  am passionate about bridging the gap between research and production-ready AI
-                  solutions.
-                </p>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <span className="px-4 py-2 bg-(--color-secondary)/30 text-(--color-primary) rounded-lg text-sm font-display font-semibold border border-(--color-secondary)">
-                    LLM
-                  </span>
-                  <span className="px-4 py-2 bg-(--color-accent)/30 text-(--color-primary) rounded-lg text-sm font-display font-semibold border border-(--color-accent)">
-                    NLP
-                  </span>
-                  <span className="px-4 py-2 bg-(--color-secondary)/30 text-(--color-primary) rounded-lg text-sm font-display font-semibold border border-(--color-secondary)">
-                    ML Engineering
-                  </span>
-                  <span className="px-4 py-2 bg-(--color-accent)/30 text-(--color-primary) rounded-lg text-sm font-display font-semibold border border-(--color-accent)">
-                    Data Science
-                  </span>
-                </div>
+          <Reveal delay={0.1}>
+            <div className="rounded-3xl border border-(--sr-line) bg-(--sr-surface) p-8 shadow-(--sr-shadow) md:p-10">
+              <p className="sr-mono text-[10px] text-(--sr-muted)">hey, I'm sowmipriya</p>
+              <div className="mt-5 space-y-5 text-[15px] leading-relaxed text-(--sr-muted)">
+                {ABOUT_PARAGRAPHS.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
               </div>
-            </div>
 
-            <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-(--color-accent) relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-(--color-accent) rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-14 h-14 bg-(--color-primary) rounded-xl flex items-center justify-center text-2xl shadow-lg">
-                    📈
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-gray-900">Key Achievements</h3>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center p-3 bg-(--color-secondary)/20 rounded-lg">
-                    <div className="text-2xl font-display font-bold text-(--color-primary)">5+</div>
-                    <div className="text-xs text-gray-600 mt-1">Years Experience</div>
-                  </div>
-                  <div className="text-center p-3 bg-(--color-accent)/20 rounded-lg">
-                    <div className="text-2xl font-display font-bold text-(--color-primary)">
-                      10+
-                    </div>
-                    <div className="text-xs text-gray-600 mt-1">Projects</div>
-                  </div>
-                  <div className="text-center p-3 bg-(--color-secondary)/20 rounded-lg">
-                    <div className="text-2xl font-display font-bold text-(--color-primary)">2</div>
-                    <div className="text-xs text-gray-600 mt-1">Publications</div>
-                  </div>
-                  <div className="text-center p-3 bg-(--color-accent)/20 rounded-lg">
-                    <div className="text-2xl font-display font-bold text-(--color-primary)">
-                      100%
-                    </div>
-                    <div className="text-xs text-gray-600 mt-1">Dedicated</div>
-                  </div>
-                </div>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {FOCUS_AREAS.map((area) => (
+                  <span
+                    key={area}
+                    className="rounded-full bg-(--sr-blue-soft) px-3 py-1 text-xs font-medium text-(--sr-blue)"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 border-t border-(--sr-line) pt-6">
+                <p className="sr-mono text-[10px] text-(--sr-muted)">languages</p>
+                <ul className="mt-3 grid grid-cols-3 gap-3">
+                  {SPOKEN_LANGUAGES.map((lang) => (
+                    <li key={lang.name}>
+                      <p className="sr-heading font-medium">{lang.name}</p>
+                      <p className="text-xs text-(--sr-muted)">{lang.level}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
